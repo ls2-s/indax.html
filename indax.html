@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>S & Z - سوستي ونُحيي</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* تنسيقات أساسية للجسم والخط */
+        body {
+            margin: 0;
+            font-family: 'Cairo', sans-serif;
+            color: #333; 
+            /* الخلفية الاحترافية: تدرج لوني ناعم وهادئ */
+            background: linear-gradient(135deg, #fce3e7 0%, #f7c9d0 100%);
+            min-height: 100vh;
+            overflow: hidden; 
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 20px; /* إضافة مسافة حول الحواف */
+        }
+
+        /* تم إزالة تنسيق .content-wrapper الذي كان يخلق المربع الأبيض */
+        /* ولكن سنضيف بعض التنسيق لـ .content-wrapper ليصبح مجرد حاوية مركزية */
+        .content-wrapper {
+            position: relative;
+            z-index: 10; 
+            max-width: 650px; 
+            width: 90%;
+            /* إضافة ظل خفيف للنص لجعله بارزاً قليلاً على الخلفية الملونة */
+            text-shadow: 1px 1px 3px rgba(255, 255, 255, 0.7); 
+            padding: 20px;
+        }
+
+        /* تنسيقات العنوان */
+        .title {
+            color: #d81b60; /* لون وردي عميق */
+            font-size: 2.8em;
+            margin-bottom: 15px;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.2); /* ظل أوضح للعناوين */
+        }
+
+        .subtitle {
+            color: #ec407a; /* لون أحمر توتي راقي */
+            font-size: 1.6em;
+            margin-top: 0;
+            border-bottom: 3px solid #ffab91; 
+            padding-bottom: 8px;
+            display: inline-block;
+            font-weight: 700;
+        }
+
+        /* تنسيقات النص */
+        .story-text {
+            line-height: 1.9;
+            font-size: 1.15em;
+            margin-bottom: 25px;
+            color: #2c2c2c; /* لون داكن للنص عشان يكون واضح على الخلفية الفاتحة */
+        }
+        
+        .signature {
+            margin-top: 30px;
+            font-style: italic;
+            color: #888;
+            font-size: 0.9em;
+            letter-spacing: 1px;
+            text-shadow: none; /* إزالة ظل النص للعبارة الختامية */
+        }
+
+        /* --------------------------------- */
+        /* قسم الحركة: خلفية المطر (النجوم المتساقطة) */
+        /* --------------------------------- */
+
+        .rain-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            pointer-events: none; 
+            z-index: 5; 
+        }
+
+        /* تنسيق قطرات المطر (القلوب والورد وحرف S) */
+        .heart-drop {
+            position: absolute;
+            color: #ff3d67; 
+            font-size: 20px; 
+            opacity: 0.7; 
+            animation: rain-fall linear infinite; 
+        }
+
+        /* تم زيادة عدد القطرات هنا لتبدو الحركة أفضل */
+        .heart-drop:nth-child(1) { left: 10%; animation-duration: 5s; animation-delay: 0s;}
+        .heart-drop:nth-child(2) { left: 20%; animation-duration: 7s; animation-delay: 1s; font-size: 30px;}
+        .heart-drop:nth-child(3) { left: 35%; animation-duration: 6s; animation-delay: 2s;}
+        .heart-drop:nth-child(4) { left: 45%; animation-duration: 8s; animation-delay: 3s; font-size: 25px;}
+        .heart-drop:nth-child(5) { left: 60%; animation-duration: 5.5s; animation-delay: 0.5s;}
+        .heart-drop:nth-child(6) { left: 70%; animation-duration: 6.5s; animation-delay: 1.5s; font-size: 35px;}
+        .heart-drop:nth-child(7) { left: 85%; animation-duration: 7.5s; animation-delay: 2.5s;}
+        .heart-drop:nth-child(8) { left: 5%; animation-duration: 4s; animation-delay: 4s; font-size: 22px; opacity: 0.5;}
+        .heart-drop:nth-child(9) { left: 95%; animation-duration: 6s; animation-delay: 0.8s; font-size: 28px;}
+        .heart-drop:nth-child(10) { left: 25%; animation-duration: 8.5s; animation-delay: 3.5s; font-size: 18px; opacity: 0.6;}
+        .heart-drop:nth-child(11) { left: 75%; animation-duration: 5s; animation-delay: 1.2s; font-size: 32px;}
+        .heart-drop:nth-child(12) { left: 40%; animation-duration: 7s; animation-delay: 4.5s; font-size: 26px;}
+
+        /* تعريف حركة السقوط (الـ Keyframes) */
+        @keyframes rain-fall {
+            0% {
+                transform: translateY(-100vh); 
+            }
+            100% {
+                transform: translateY(100vh); 
+            }
+        }
+    </style>
+    </head>
+<body>
+
+    <div class="rain-container">
+        <div class="heart-drop">S</div>
+        <div class="heart-drop">❤️</div>
+        <div class="heart-drop">🌸</div>
+        <div class="heart-drop">S</div>
+        <div class="heart-drop">🌹</div>
+        <div class="heart-drop">❤️</div>
+        <div class="heart-drop">S</div>
+        <div class="heart-drop">🌸</div>
+        <div class="heart-drop">❤️</div>
+        <div class="heart-drop">S</div>
+        <div class="heart-drop">🌹</div>
+        <div class="heart-drop">S</div>
+        <div class="heart-drop">❤️</div>
+        <div class="heart-drop">🌸</div>
+        <div class="heart-drop">S</div>
+        <div class="heart-drop">🌹</div>
+        <div class="heart-drop">❤️</div>
+        <div class="heart-drop">S</div>
+        <div class="heart-drop">🌸</div>
+    </div>
+
+    <div class="content-wrapper">
+        <header>
+            <h1 class="title">ZezOo & SosOo <span class="heart-icon">😍🫶🏻🫶🍫❤</span></h1>
+        </header>
+
+        <main class="story-section">
+            <h2 class="subtitle">✨ سوستي كل ماليا ✨</h2>
+            <p class="story-text">
+                دي أختي وحتة مني ونور عيني... و.. و.. و.. حاجات كتيييير!
+                هي النعمة اللي في حياتي، الضحكة اللي بتنور يومي، والسند اللي عمري ما أخاف طول ما هو موجود.
+                هي القلب الطيب والروح الحلوة. مفيش كلام يوصف غلاوتك يا سوسو.
+            </p>
+            <p class="story-text">
+                **"ربنا يخليكي لياا وميحرمنيش منگ أبداً يا نُحييي 😂📎🙂♥🎀"**
+            </p>
+        </main>
+
+        <footer>
+            <p class="signature">With all the love from your ZezOo.</p>
+        </footer>
+    </div>
+
+</body>
+</html>
